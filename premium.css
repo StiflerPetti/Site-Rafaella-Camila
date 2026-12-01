@@ -1,0 +1,94 @@
+/* ===== Camada premium da home — direção editorial + motion com propósito =====
+   Carregada depois de style.css/natal.css. Só anima transform/opacity/clip-path. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--gold:#b89753;--plum:#241838;--paper:#fbf6ef}
+body{background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:#d9c5f5;color:var(--plum)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:6px}
+
+/* Navbar */
+.navbar{background:transparent;border-bottom-color:transparent}
+.navbar.is-scrolled{background:#fbf6efd9;border-bottom-color:#b8975333;box-shadow:none}
+.navbar nav a.is-active{color:var(--ink)}.navbar nav a.is-active::after{right:0}
+.navbar nav a:not(.nav-cta)::after{background:var(--gold)}
+
+/* Hero: editorial */
+.hero{min-height:calc(100svh - 78px);background:radial-gradient(60% 55% at 85% 15%,#f3d9e8 0,transparent 70%),radial-gradient(50% 50% at 5% 95%,#e6d9fb 0,transparent 70%),var(--paper);gap:clamp(20px,4vw,60px)}
+.hero h1{font-size:clamp(2.9rem,5.5vw,5.2rem);line-height:1;letter-spacing:-.045em;margin-bottom:22px}
+.hero h1>span{font-style:italic;font-weight:500}
+.hero h1 .w{color:inherit;font-style:inherit;font-weight:inherit}
+.eyebrow{color:var(--purple-dark)}
+.professional-line{position:relative;padding-top:18px;margin-top:6px}
+.professional-line::before{content:"";position:absolute;top:0;left:0;width:44px;height:1px;background:var(--gold)}
+.chips span{background:transparent;border:1px solid #b8975366;color:var(--plum)}
+.chips span:hover{transform:none;box-shadow:none}
+.blob,.sparkle{display:none}
+.hero-visual::before{content:"";position:absolute;width:min(380px,78vw);height:460px;border:1px solid var(--gold);border-radius:48% 48% 26px 26px;transform:translate(18px,16px);opacity:.7}
+.portrait{animation:none;border:0;box-shadow:0 30px 70px #3b25581f;width:min(380px,78vw)}
+.portrait:hover{filter:none;box-shadow:0 30px 70px #3b25581f}
+.floating-card{animation:none;left:-4%;right:auto;bottom:56px;border:1px solid #b8975340;box-shadow:0 14px 40px #3b25581a}
+
+/* Cabeçalhos de seção numerados (contador CSS) */
+main{counter-reset:sec}
+.section-heading .eyebrow{display:flex;align-items:center;gap:14px;color:var(--purple-dark)}
+.section-heading .eyebrow::before{counter-increment:sec;content:"0" counter(sec);font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;letter-spacing:0;color:var(--gold)}
+.section-heading .eyebrow::after{content:"";flex:0 0 64px;height:1px;background:var(--gold);transform-origin:left;transition:transform 900ms var(--ease-io) 200ms}
+.section h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05}
+.section h2 span{font-style:italic;font-weight:500}
+
+/* Sobre: colunas editoriais em vez de cartões genéricos */
+.values-grid{gap:0;counter-reset:v}
+.value-card{counter-increment:v;background:transparent;border:0;border-top:1px solid #b8975366;border-radius:0;box-shadow:none;padding:26px 32px 8px 0;transition:border-color 240ms var(--ease-out)}
+.value-card .icon{display:none}
+.value-card::before{content:"0" counter(v);display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:3.4rem;line-height:1;color:#7853bd38;margin-bottom:12px}
+.value-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin:0 0 8px}
+
+/* Trajetória: seção escura para criar ritmo */
+.journey{background:var(--plum);color:#f6efff}
+.journey h2{color:#fff}.journey h2 span,.journey .section-heading .eyebrow{color:#d9bd7a}
+.journey .section-heading>p:last-child,.timeline-hint{color:#bdb0d3}
+.timeline-hint span{background:#ffffff14;border-color:#ffffff26;color:#d9bd7a}
+.timeline.timeline-horizontal{scrollbar-width:none;cursor:grab;padding-bottom:30px}
+.timeline.timeline-horizontal::-webkit-scrollbar{display:none}
+.timeline.timeline-horizontal.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.timeline.timeline-horizontal::before{background:linear-gradient(90deg,#d9bd7a,#d9bd7a40)}
+.timeline.timeline-horizontal .timeline-dot{border-color:var(--plum);box-shadow:none;background:#7853bd}
+.timeline.timeline-horizontal .timeline-highlight .timeline-dot,.timeline.timeline-horizontal .timeline-oab .timeline-dot{background:#c9a35a;border-color:var(--plum);box-shadow:none;color:var(--plum)}
+.timeline.timeline-horizontal .timeline-oab{transform:none}
+.tl-ctrl{display:flex;align-items:center;gap:16px;margin-top:6px}
+.tl-bar{flex:1;height:1px;background:#ffffff26;position:relative;overflow:hidden}
+.tl-bar i{position:absolute;inset:0;background:#d9bd7a;transform:scaleX(.1);transform-origin:left;transition:transform 120ms linear}
+.tl-btn{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:transparent;color:#fff;font-size:1.1rem;cursor:pointer;transition:transform 160ms var(--ease-out),background 200ms,opacity 200ms}
+.tl-btn:active{transform:scale(.95)}.tl-btn[disabled]{opacity:.3;cursor:default}
+
+/* Formação */
+.credential-card{border-color:#b8975333;box-shadow:none;border-radius:16px}
+.credential-icon{background:#f1e8ff}
+
+/* Contato: tipografia como protagonista */
+.contact h2{font-size:clamp(2.6rem,7vw,5.6rem);line-height:1}
+.contact-card{background:transparent;border:0;box-shadow:none;max-width:980px}
+.contact-card:hover{box-shadow:none}
+.contact-emblem{background:transparent;border:1px solid var(--gold);border-radius:50%}
+.button{transition:transform 160ms var(--ease-out),box-shadow 200ms var(--ease-out),background 200ms}
+.button:hover{transform:translateY(-2px)}.button:active{transform:scale(.97)}
+.primary{background:var(--plum);box-shadow:none}.primary:hover{background:var(--purple-dark)}
+footer{border-top-color:#b8975340}
+
+/* Movimento de entrada (só com JS; sem JS tudo aparece) */
+.js-motion .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .14em;margin:0 -.1em -.14em}
+.js-motion .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 750ms var(--ease-out) var(--d,0ms)}
+.js-motion.is-ready .w>i{transform:none}
+.js-motion [data-r]{opacity:0;translate:0 18px;transition:opacity 600ms var(--ease-out) var(--d,0ms),translate 600ms var(--ease-out) var(--d,0ms),transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out),border-color 240ms}
+.js-motion [data-r].in{opacity:1;translate:0 0}
+.js-motion .portrait{clip-path:inset(100% 0 0 0);scale:1.1;transition:clip-path 1100ms var(--ease-io) 250ms,scale 1400ms var(--ease-out) 250ms}
+.js-motion.is-ready .portrait{clip-path:inset(0);scale:1}
+.js-motion .section-heading:not(.in) .eyebrow::after{transform:scaleX(0)}
+.js-motion .hero-visual::before{opacity:0;transition:opacity 900ms var(--ease-out) 900ms}.js-motion.is-ready .hero-visual::before{opacity:.7}
+@media(hover:none){.value-card:hover,.credential-card:hover,.timeline-card:hover{transform:none!important;box-shadow:none}}
+@media(hover:hover) and (pointer:fine){.value-card:hover{transform:none;box-shadow:none;border-top-color:var(--purple)}.credential-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px #3b25581a}}
+@media(max-width:800px){.hero h1{font-size:clamp(2.7rem,12vw,3.6rem)}.hero-visual::before{height:295px;width:225px}.floating-card{left:0}.value-card{padding-right:0}.tl-btn{display:none}}
+@media(prefers-reduced-motion:reduce){.js-motion .w>i,.js-motion [data-r],.js-motion .portrait{transition:opacity 200ms linear;transform:none;translate:none;scale:none;clip-path:none}.js-motion [data-r]{opacity:1}.js-motion .w>i{transform:none}.section-heading .eyebrow::after{transition:none}}
+
+.hero .chips{margin:18px 0 6px}.hero .actions{margin-top:16px}
+.journey .timeline-card{color:var(--ink)}.journey .timeline-card h3{color:var(--ink)}
