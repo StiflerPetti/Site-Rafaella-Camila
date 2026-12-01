@@ -81,3 +81,35 @@
 .timeline.timeline-horizontal .timeline-oab{border:2px solid #b99add;background:linear-gradient(145deg,#f8f0ff 0%,#fff 80%);box-shadow:0 14px 32px #7853bd22;transform:translateY(-3px)}
 .timeline.timeline-horizontal .timeline-oab .timeline-dot{background:#7853bd;border-color:#eadcff;box-shadow:0 0 0 3px #f4eaff}
 .timeline.timeline-horizontal .timeline-oab::after{content:"Conquista em destaque";position:absolute;top:13px;right:12px;padding:4px 8px;border-radius:99px;background:#eee3fb;color:#59358e;font-size:.65rem;font-weight:700}
+
+/* Movimento elegante: microinterações e entradas suaves */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+.navbar{transition:background .3s ease,box-shadow .3s ease,backdrop-filter .3s ease}
+.navbar.is-scrolled{background:rgba(255,250,253,.92);box-shadow:0 8px 28px rgba(68,43,91,.09);backdrop-filter:blur(14px)}
+.navbar nav a{position:relative;transition:color .22s ease,transform .22s ease}
+.navbar nav a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;border-radius:9px;background:var(--purple);transition:right .25s ease}
+.navbar nav a:not(.nav-cta):hover::after{right:0}
+.button,.nav-cta{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.button:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(91,59,135,.16)}
+.button:active,.nav-cta:active{transform:translateY(-1px) scale(.985)}
+.hero-visual .blob-pink{animation:blob-drift 9s ease-in-out infinite alternate}
+.hero-visual .blob-lilac{animation:blob-drift 11s ease-in-out infinite alternate-reverse}
+.portrait{animation:portrait-float 6s ease-in-out infinite;transition:filter .35s ease,box-shadow .35s ease}
+.portrait:hover{filter:saturate(1.06);box-shadow:0 24px 65px rgba(80,53,113,.2)}
+.floating-card{animation:card-float 5s ease-in-out infinite}
+.sparkle-one{animation:sparkle-turn 7s linear infinite}.sparkle-two{animation:sparkle-pulse 2.8s ease-in-out infinite}
+.value-card,.credential-card,.timeline-card,.study-card,.contact-card{transition:transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease,border-color .3s ease}
+.value-card:hover,.credential-card:hover{transform:translateY(-7px);box-shadow:0 20px 42px rgba(76,49,111,.13);border-color:#d8c4ee}
+.timeline.timeline-horizontal article.timeline-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(76,49,111,.14)}
+.study-card:hover,.contact-card:hover{box-shadow:0 24px 60px rgba(76,49,111,.15)}
+.chips span{transition:transform .22s ease,box-shadow .22s ease}.chips span:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 8px 18px rgba(91,59,135,.12)}
+.reading-progress{position:fixed;z-index:9999;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#9b70cf,#df8fbd);pointer-events:none}
+.motion-ready .motion-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--motion-delay,0ms)}
+.motion-ready .motion-reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes portrait-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes card-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes blob-drift{from{transform:translate3d(-5px,4px,0) rotate(-4deg)}to{transform:translate3d(9px,-10px,0) rotate(5deg)}}
+@keyframes sparkle-turn{to{transform:rotate(360deg)}}
+@keyframes sparkle-pulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.18)}}
+@media(max-width:800px){.navbar.is-scrolled{background:rgba(255,250,253,.97)}.portrait{animation-duration:7s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motion-ready .motion-reveal{opacity:1;transform:none}}
