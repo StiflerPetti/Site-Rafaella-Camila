@@ -33,7 +33,11 @@
   button.type = 'button';
   button.setAttribute('aria-pressed', String(enabled));
 
-  document.body.append(lights, canvas, button);
+  const greeting = document.createElement('div');
+  greeting.id = 'natal-greeting';
+  greeting.innerHTML = '<span aria-hidden="true">✨</span> Feliz Natal e boas festas!';
+
+  document.body.append(lights, canvas, greeting, button);
   ctx = canvas.getContext('2d', { alpha: true });
 
   function makeFlakes() {
@@ -80,6 +84,7 @@
 
   function renderState() {
     lights.hidden = !enabled;
+    greeting.classList.toggle('is-on', enabled);
     canvas.hidden = !enabled || reduced;
     button.textContent = enabled ? '🎄 Natal ligado' : '🎄 Ativar Natal';
     button.setAttribute('aria-pressed', String(enabled));

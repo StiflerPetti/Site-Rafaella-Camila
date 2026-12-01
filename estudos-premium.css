@@ -1,0 +1,63 @@
+/* ===== Área de estudos — acabamento premium (ferramenta de uso diário: movimento mínimo) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--gold:#b89753;--plum:#241838;--paper:#fbf6ef}
+body.study-page{background:radial-gradient(60% 40% at 90% 0,#f3dfea 0,transparent 70%),radial-gradient(50% 40% at 0 100%,#e9ddfb 0,transparent 70%),var(--paper);-webkit-font-smoothing:antialiased}
+body.study-page::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:#d9c5f5;color:var(--plum)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* Topo e lateral */
+.study-page .study-nav{background:#fbf6efd9;border-bottom:1px solid #b8975333;backdrop-filter:blur(14px)}
+.study-page .study-nav .logo span{color:var(--purple-dark)}
+.study-page .study-sidebar{background:#ffffffb8;border:1px solid #b8975333;box-shadow:none}
+.study-page .sidebar-brand{font-family:'Playfair Display',serif;font-size:1.05rem;line-height:1.25;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid #b8975340}
+.study-page .sidebar-link{position:relative;transition:background 180ms var(--ease-out),color 180ms var(--ease-out)}
+.study-page .sidebar-link::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:2px;border-radius:2px;background:var(--gold);transform:scaleY(0);transition:transform 200ms var(--ease-out)}
+.study-page .sidebar-link.active{background:#f4ecff;color:var(--plum)}
+.study-page .sidebar-link.active::before{transform:scaleY(1)}
+.study-page .sidebar-quote{background:transparent;border:1px solid #b8975340;color:var(--purple-dark)}
+
+/* Cabeçalho da página */
+.study-page .study-page-heading h1{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,4.4vw,3.6rem);line-height:1.04;letter-spacing:-.04em;margin:0 0 8px}
+.study-page .study-page-heading h1 span{color:var(--gold);font-style:italic}
+.study-page .study-page-heading p:not(.eyebrow){color:var(--muted);margin:0}
+.study-page .eyebrow{display:flex;align-items:center;gap:12px;color:var(--purple-dark)}
+.study-page .eyebrow::after{content:"";flex:0 0 40px;height:1px;background:var(--gold)}
+.study-page .analytics-title .eyebrow::after,.study-page .edital-heading .eyebrow::after,.study-page .auth-panel .eyebrow::after{flex-basis:28px}
+.study-page .today-pill{background:transparent;border-color:#b8975366;color:var(--plum)}
+.study-page h2,.study-page h3{font-family:'Playfair Display',serif;letter-spacing:-.02em}
+
+/* Painéis: hairline dourada, sem sombras pesadas */
+.study-page .analytics-card,.study-page .ranking-card,.study-page .edital-panel,.study-page .history-column,.study-dashboard .edital-panel,.study-dashboard .ranking-card,.study-page .study-login,.study-page .edital-topics-panel{border-color:#b8975333;box-shadow:none;border-radius:18px}
+.study-page .study-login{background:#ffffffd9;padding:clamp(24px,4vw,40px)}
+.study-page .study-login h2{font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.08}
+.study-page .encouragement-card{background:transparent;border:1px solid #b8975340}
+.study-page .study-stats>div{border:1px solid #b8975333;box-shadow:none}
+.study-page .study-stats strong{font-family:'Playfair Display',serif;font-variant-numeric:lining-nums tabular-nums}
+
+/* Cronômetro: o protagonista da tela */
+.study-page .timer-orb{background:linear-gradient(#fffdf9,#fffdf9) padding-box,linear-gradient(135deg,#e2d2fa 0%,#f2e6ff 50%,#d9bd7a 100%) border-box;box-shadow:0 24px 60px #3b255814}
+#timer-display{font-family:'Playfair Display',serif;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";letter-spacing:-.02em}
+.study-page .session-form .timer-box{background:transparent;border-color:#b8975333}
+
+/* Botões: resposta imediata ao toque (160ms) */
+.study-page .button{transition:transform 160ms var(--ease-out),background 200ms var(--ease-out),box-shadow 200ms var(--ease-out),border-color 200ms}
+.study-page .button:hover{transform:translateY(-1px)}
+.study-page .button:active{transform:scale(.97)}
+.study-page .button.primary,.study-page .primary{background:var(--plum);box-shadow:none}
+.study-page .button.primary:hover,.study-page .primary:hover{background:var(--purple-dark)}
+.study-page .button[disabled]{opacity:.45;transform:none}
+.study-page input,.study-page select,.study-page textarea{transition:border-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+.study-page input:focus,.study-page select:focus,.study-page textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7853bd1f}
+.study-page .edital-progress-track span,.study-page .edital-subject-progress-track span{background:linear-gradient(90deg,#7853bd,#c9a35a)}
+.study-page .study-footer{border-top:1px solid #b8975333}
+
+/* Entrada única ao abrir a página (rara, então pode ter charme); o app em si não anima */
+@keyframes st-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.study-page .study-page-heading{animation:st-in 520ms var(--ease-out) 60ms backwards}
+.study-page .study-sidebar{animation:st-in 520ms var(--ease-out) 140ms backwards}
+.study-page .auth-panel,.study-page .auth-message{animation:st-in 520ms var(--ease-out) 220ms backwards}
+@media(hover:none){.study-page .button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.study-page .study-page-heading,.study-page .study-sidebar,.study-page .auth-panel,.study-page .auth-message{animation:none}.study-page .sidebar-link::before{transition:none}}
+.study-page .study-footer{padding-bottom:84px}@media(max-width:600px){.study-page .study-footer{padding-bottom:120px}}
+.study-page .auth-panel .eyebrow,.study-page .study-login .eyebrow{justify-content:center}.study-page .auth-panel .eyebrow::after,.study-page .study-login .eyebrow::after{display:none}
+.study-page .auth-tab.active{background:var(--plum);color:#fff}

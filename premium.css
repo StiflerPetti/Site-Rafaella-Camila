@@ -92,3 +92,13 @@ footer{border-top-color:#b8975340}
 
 .hero .chips{margin:18px 0 6px}.hero .actions{margin-top:16px}
 .journey .timeline-card{color:var(--ink)}.journey .timeline-card h3{color:var(--ink)}
+
+/* Rodapé: WhatsApp discreto do desenvolvedor */
+.dev-wa{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;margin:0 2px;vertical-align:-5px;color:#188b58;border-radius:50%;transition:transform 160ms var(--ease-out),color 200ms var(--ease-out)}
+.dev-wa::after{content:"";position:absolute;inset:-11px}
+.dev-wa svg{width:17px;height:17px;fill:currentColor}
+.dev-wa:active{transform:scale(.9)}
+@media(hover:hover) and (pointer:fine){.dev-wa:hover{color:#117647;transform:scale(1.1)}}
+
+/* Espaço no fim da página para o seletor de Natal e a frase não cobrirem o rodapé */
+footer{padding-bottom:84px}@media(max-width:600px){footer{padding-bottom:120px}}
